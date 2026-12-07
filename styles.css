@@ -1026,7 +1026,7 @@ p {
 }
 
 .how-video-shell {
-  width: min(100%, 980px);
+  width: min(100%, 380px);
   border-radius: 28px;
   padding: clamp(12px, 1.6vw, 18px);
   background: linear-gradient(180deg, #fdfefe 0%, #f6fbfc 100%);
@@ -1036,7 +1036,7 @@ p {
 
 .how-video-canvas {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid #d2e6e8;
