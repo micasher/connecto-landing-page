@@ -2541,3 +2541,9 @@ p {
     height: 220px;
   }
 }
+
+.hero-banner-img { max-height: none; height: auto; object-fit: contain; }
+.community-banner-link { display: grid; gap: 12px; justify-items: center; width: 100%; border-radius: 16px; }
+.community-banner-link:focus-visible { outline: 3px solid #086e70; outline-offset: 5px; }
+.community-banner-action { display: inline-flex; align-items: center; gap: 8px; color: #0e5b5c; font-size: 17px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.community-banner-link:hover .community-banner-action { color: #11a6a3; }
