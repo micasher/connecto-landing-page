@@ -1332,89 +1332,83 @@ p {
 /* ── Reviews ── */
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+  margin-inline: auto;
+  gap: clamp(16px, 2vw, 24px);
 }
+
 .review-card {
-  width: 100%;
-  background: #fff;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 2.3vw, 28px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
   border: 1px solid #d5e7ea;
   border-radius: 18px;
-  padding: 28px 24px 24px;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(25, 105, 110, 0.08);
+}
+
+.review-card-header {
+  min-height: 52px;
+  display: flex;
   align-items: center;
-  text-align: center;
-  gap: 14px;
-  box-shadow: 0 4px 18px rgba(25, 198, 195, 0.08);
-  transition: all 0.22s ease;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-#reviews .carousel-container {
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
-.review-card:hover {
-  border-color: #19c6c3;
-  box-shadow: 0 8px 24px rgba(25, 198, 195, 0.12);
-  transform: translateY(-3px);
-}
 .review-logo {
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-width: 0;
 }
+
 .review-logo img {
-  max-height: 100px;
-  max-width: 180px;
+  display: block;
   width: auto;
+  max-width: min(144px, 100%);
+  max-height: 52px;
   object-fit: contain;
-  border-radius: 12px;
 }
+
 .review-quote-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #e7f7f5;
+  color: #0e6764;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  line-height: 1.28;
 }
+
 .review-text {
-  font-size: var(--fs-body);
-  color: #3b5a5e;
-  line-height: 1.7;
   margin: 0;
+  color: #233f49;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.75;
 }
-.review-stars {
-  font-size: 22px;
-  color: #1db99b;
-  letter-spacing: 3px;
-  line-height: 1;
-}
+
 .review-author {
-  font-size: var(--fs-body);
-  color: #6b7280;
-  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding-top: 14px;
+  border-top: 1px solid #dcebea;
+  color: #49616a;
 }
+
 .review-author strong {
-  color: #1a3c3e;
+  color: #153f45;
 }
-@media (max-width: 860px) {
+
+@media (max-width: 620px) {
   .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 561px) and (max-width: 900px) {
-  #reviews .carousel-track {
-    align-items: stretch;
-  }
-
-  #reviews .carousel-item {
-    display: flex;
-  }
-
-  #reviews .review-card {
-    height: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2195,7 +2189,7 @@ p {
   }
 }
 
-/* ===== Live Examples Carousel ===== */
+/* ===== Live Examples ===== */
 
 .live-examples-section {
   background: #f7fbfc;
@@ -2217,9 +2211,11 @@ p {
   font-size: var(--fs-subtitle);
 }
 
-.live-examples-section .carousel-container {
-  padding-top: 6px;
-  padding-bottom: 6px;
+.live-examples-section .examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-bottom: clamp(28px, 3.2vw, 40px);
 }
 
 .clients-carousel-section {
@@ -2307,14 +2303,6 @@ p {
   /* width is set dynamically by JS */
 }
 
-.live-examples-section .carousel-track {
-  align-items: flex-start;
-}
-
-.live-examples-section .carousel-item {
-  display: block;
-}
-
 .example-card {
   background: #ffffff;
   border-radius: 16px;
@@ -2357,6 +2345,19 @@ p {
   max-width: 100%;
   object-fit: contain;
   border-radius: 12px;
+}
+
+.example-logo.hayun-example-logo {
+  padding: clamp(4px, 0.6vw, 8px) 12px;
+}
+
+.example-logo.hayun-example-logo img {
+  max-height: 100%;
+  border-radius: 0;
+}
+
+.example-logo .lilit-example-logo {
+  border-radius: 0;
 }
 
 .example-content h3 {
@@ -2481,22 +2482,11 @@ p {
   }
 }
 
-@media (min-width: 561px) and (max-width: 900px) {
-  .live-examples-section .carousel-track {
-    align-items: stretch;
-  }
-
-  .live-examples-section .carousel-item {
-    display: flex;
-  }
-
-  .live-examples-section .example-card {
-    width: 100%;
-    height: 100%;
-  }
-}
-
 @media (max-width: 760px) {
+  .live-examples-section .examples-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .carousel-wrapper {
     gap: 8px;
   }
