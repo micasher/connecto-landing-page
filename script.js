@@ -370,6 +370,7 @@ function setupCarousel(wrapper) {
   const tabletItems = Number(wrapper.dataset.carouselItemsTablet || Math.min(desktopItems, 3));
   const mobileItems = Number(wrapper.dataset.carouselItemsMobile || Math.min(tabletItems, 2));
   const gap = Number(wrapper.dataset.carouselGap || 24);
+  const minItemWidth = Number(wrapper.dataset.carouselMinItemWidth || 0);
   // prevBtn (data-carousel-prev) is placed first in DOM → right side in RTL wrapper.
   const rightButton = prevBtn;
   const leftButton = nextBtn;
@@ -379,9 +380,17 @@ function setupCarousel(wrapper) {
   let touchLocked = false;
 
   function getVisibleItems() {
-    if (window.innerWidth <= 560) return Math.max(1, mobileItems);
-    if (window.innerWidth <= 900) return Math.max(1, tabletItems);
-    return Math.max(1, desktopItems);
+    let preferredItems = desktopItems;
+    if (window.innerWidth <= 560) {
+      preferredItems = mobileItems;
+    } else if (window.innerWidth <= 900) {
+      preferredItems = tabletItems;
+    }
+
+    const availableSlots = minItemWidth > 0
+      ? Math.floor((container.getBoundingClientRect().width + gap) / (minItemWidth + gap))
+      : preferredItems;
+    return Math.max(1, Math.min(preferredItems, availableSlots));
   }
 
   function getMaxIndex(visibleItems) {
@@ -389,7 +398,7 @@ function setupCarousel(wrapper) {
   }
 
   function getItemWidth(visibleItems) {
-    return (container.offsetWidth - gap * (visibleItems - 1)) / visibleItems;
+    return (container.getBoundingClientRect().width - gap * (visibleItems - 1)) / visibleItems;
   }
 
   function goNext() {
